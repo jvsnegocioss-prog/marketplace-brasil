@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./storefront-reference.css";
 
 export const metadata: Metadata = {
   title: "NovaShopp Store | Tudo o que você precisa, em um só lugar!",
