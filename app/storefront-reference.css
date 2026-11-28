@@ -531,3 +531,26 @@
   .hero-product-tile-1 img, .hero-product-tile-3 img,
   .hero-product-tile-4 img { max-height: 150px !important; }
 }
+
+
+/* Integração das fotos do banner ao fundo: remove visualmente o branco das imagens */
+.hero-campaign-media {
+  background: transparent !important;
+  isolation: isolate;
+}
+.hero-product-showcase,
+.hero-product-tile {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.hero-product-tile img {
+  mix-blend-mode: multiply !important;
+  background: transparent !important;
+  filter: contrast(1.08) drop-shadow(0 18px 18px rgba(0,0,0,.28)) !important;
+}
+@media (max-width: 600px) {
+  .hero-product-tile img {
+    filter: contrast(1.08) drop-shadow(0 10px 12px rgba(0,0,0,.24)) !important;
+  }
+}
