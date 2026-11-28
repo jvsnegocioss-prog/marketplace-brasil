@@ -1,8 +1,8 @@
-/* NovaShopp — primeira etapa do novo layout de vitrine (referência CellTechMobile) */
+/* NovaShopp — identidade navy, azul e amarelo */
 :root {
   --shop-navy: #0b1428;
   --shop-navy-2: #101d38;
-  --shop-blue: #2458df;
+  --shop-blue: #1764d8;
   --shop-blue-light: #63a0ff;
   --shop-white: #ffffff;
   --shop-text: #111827;
@@ -23,10 +23,10 @@
 .header .customer-account-link { color: #fff !important; }
 .header .logo-icon {
   color: #fff !important;
-  background: linear-gradient(145deg, #3975ff, #1748c8) !important;
+  background: linear-gradient(145deg, #3975ff, #0f4fb0) !important;
   box-shadow: 0 5px 16px rgba(36, 88, 223, .32) !important;
 }
-.header .logo-dot, .header .brand-name small { color: #75aaff !important; }
+.header .logo-dot, .header .brand-name small { color: #ffc928 !important; }
 .header .search-box {
   max-width: none !important;
   border: 0 !important;
@@ -44,7 +44,7 @@
   background: var(--shop-blue) !important;
   color: #fff !important;
 }
-.header .search-box button:hover { background: #1748c8 !important; }
+.header .search-box button:hover { background: #0f4fb0 !important; }
 .header .header-actions { gap: clamp(12px, 2vw, 28px) !important; }
 .header .customer-account-link {
   display: inline-flex;
@@ -106,23 +106,23 @@
 .hero-campaign-slide p { color: #e4eaf5 !important; }
 .hero-campaign-slide > div:first-child > span {
   background: rgba(80, 139, 255, .16) !important;
-  color: #8db8ff !important;
+  color: #ffd84d !important;
 }
-.hero-campaign-slide > div:first-child > span > span { background: #5b94ff !important; }
+.hero-campaign-slide > div:first-child > span > span { background: #ffc928 !important; }
 .hero-campaign-button {
   background: var(--shop-blue) !important;
   color: #fff !important;
   border-radius: 8px !important;
   box-shadow: none !important;
 }
-.hero-campaign-button:hover { background: #1748c8 !important; }
+.hero-campaign-button:hover { background: #0f4fb0 !important; }
 .hero-campaign-media {
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.campaign-carousel-indicator[aria-current="true"] { background: #5b94ff !important; }
+.campaign-carousel-indicator[aria-current="true"] { background: #ffc928 !important; }
 
 /* Banner estático de reserva, caso não haja campanha ativa */
 .hero {
@@ -202,7 +202,7 @@
   width: 42px !important; height: 42px !important;
   border: 2px solid #ffc928;
   border-radius: 12px !important;
-  background: #2458df !important;
+  background: #1764d8 !important;
   color: #fff !important;
 }
 .header .logo-dot, .header .brand-name small { color: #ffc928 !important; }
@@ -226,7 +226,7 @@
 .header .search-box button {
   min-width: 52px;
   padding: 0 16px;
-  background: #2458df !important;
+  background: #1764d8 !important;
   color: #fff !important;
 }
 .header .header-actions { flex: 0 0 auto; gap: 22px !important; }
@@ -250,7 +250,7 @@
   color: #fff !important;
 }
 .header .cart-button { white-space: nowrap; }
-.header .cart-count, .header .favorite-count { background: #2458df !important; }
+.header .cart-count, .header .favorite-count { background: #1764d8 !important; }
 
 /* Barra de categorias contínua, sem cápsulas brancas */
 .navigation {
@@ -284,7 +284,7 @@
 }
 .navigation button:hover,
 .navigation button.nav-active {
-  background: #2458df !important;
+  background: #1764d8 !important;
   color: #fff !important;
 }
 .navigation-category-icon {
@@ -322,7 +322,7 @@
 }
 .hero-campaign-slide h2 {
   margin: 0 0 12px !important;
-  color: #72aaff !important;
+  color: #ffc928 !important;
   font-size: clamp(17px, 2vw, 23px) !important;
 }
 .hero-campaign-slide p {
@@ -336,7 +336,7 @@
   min-height: 46px;
   padding: 0 22px !important;
   border-radius: 8px !important;
-  background: #2458df !important;
+  background: #1764d8 !important;
   color: #fff !important;
   box-shadow: none !important;
 }
@@ -395,7 +395,7 @@
 }
 .hero-product-empty strong { color: #fff; font-size: 17px; }
 .campaign-carousel-control { background: rgba(255,255,255,.12) !important; }
-.campaign-carousel-indicator[aria-current="true"] { background: #72aaff !important; }
+.campaign-carousel-indicator[aria-current="true"] { background: #ffc928 !important; }
 
 /* Seções e cards: fundo branco, respiro uniforme e botões azuis */
 .categories-section, .products-section { background: #fff; }
@@ -408,14 +408,14 @@
 }
 .product-image { background: #fff !important; }
 .product-info { background: #fff; }
-.price { color: #2458df !important; }
+.price { color: #1764d8 !important; }
 .add-button {
-  background: #2458df !important;
+  background: #1764d8 !important;
   color: #fff !important;
   border-radius: 7px !important;
 }
-.add-button:hover { background: #1748c8 !important; }
-.product-tag { background: #2458df !important; color: #fff !important; }
+.add-button:hover { background: #0f4fb0 !important; }
+.product-tag { background: #1764d8 !important; color: #fff !important; }
 .category-card { background: #fff !important; }
 
 /* Mobile: manter busca e ações usáveis, sem quebrar o menu */
