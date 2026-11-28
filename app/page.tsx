@@ -906,18 +906,23 @@ export default function Home() {
                   border: "1px solid rgba(255,255,255,.14)",
                   boxShadow: "0 18px 38px rgba(0,0,0,.18)",
                 }}>
-                  {campaign.media_url ? (campaign.media_type === "video"
+                  {products.some((product) => product.image_url) ? (
+                    <div className="hero-product-showcase" aria-label="Produtos em destaque">
+                      {products.filter((product) => product.image_url).slice(0, 4).map((product, index) => (
+                        <div className={`hero-product-tile hero-product-tile-${index + 1}`} key={product.id}>
+                          <img src={product.image_url || ""} alt={product.name} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : campaign.media_url ? (campaign.media_type === "video"
                     ? <video src={campaign.media_url} autoPlay muted loop playsInline controls
                         aria-label={campaign.title}
-                        style={{ display: "block", width: "100%", height: "100%", minHeight: 240, maxHeight: 420, objectFit: "cover" }} />
+                        style={{ display: "block", width: "100%", height: "100%", minHeight: 240, maxHeight: 420, objectFit: "contain" }} />
                     : <img src={campaign.media_url} alt={campaign.title}
-                        style={{ display: "block", width: "100%", height: "100%", minHeight: 240, maxHeight: 420, objectFit: "cover" }} />)
-                    : <div style={{
-                        display: "grid", placeItems: "center", minHeight: 280,
-                        background: "radial-gradient(circle at 50% 45%, rgba(255,201,40,.22), transparent 55%)",
-                        color: "#ffc928", textAlign: "center", padding: 24,
-                      }}>
-                        <div><Package size={76} strokeWidth={1.2} /><strong style={{ display: "block", marginTop: 12, color: "#fff", fontSize: 17 }}>Novidades para descobrir</strong></div>
+                        style={{ display: "block", width: "100%", height: "100%", minHeight: 240, maxHeight: 420, objectFit: "contain" }} />)
+                    : <div className="hero-product-empty">
+                        <Package size={76} strokeWidth={1.2} />
+                        <strong>Novidades para descobrir</strong>
                       </div>}
                 </div>
               </article>
