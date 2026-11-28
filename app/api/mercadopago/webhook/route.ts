@@ -3,8 +3,6 @@ import { InvalidWebhookSignatureError, WebhookSignatureValidator } from "mercado
 import { createClient } from "@supabase/supabase-js";
 import {
   classifyMercadoPagoOrderStatus,
-  createMercadoPagoWebhookSignature,
-  compareSignatures,
   validateProcessedPayment,
 } from "@/lib/mercado-pago-webhook-helpers";
 export const runtime = "nodejs";
