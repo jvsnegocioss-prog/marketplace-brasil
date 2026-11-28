@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { InvalidWebhookSignatureError, WebhookSignatureValidator } from "mercadopago";
 import { createClient } from "@supabase/supabase-js";
 import {
   classifyMercadoPagoOrderStatus,
@@ -51,79 +52,60 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    const parts: Record<string, string> = {};
-    for (const part of xSignature.split(",")) {
-      const separator = part.indexOf("=");
-      if (separator === -1) continue;
-      const key = part.slice(0, separator).trim();
-      const value = part.slice(separator + 1).trim();
-      if (key && value) {
-        parts[key] = value;
+    const timestampPart = xSignature
+      .split(",")
+      .map((part) => part.trim())
+      .find((part) => part.startsWith("ts="));
+    const ts = timestampPart?.slice(3);
+    if (ts && /^\\d+$/.test(ts)) {
+      // Orders envia timestamp em milissegundos; preservar a proteção contra
+      // timestamps excessivamente futuros sem alterar os valores assinados.
+      const timestampValue = Number(ts);
+      const timestampMs = ts.length >= 13 ? timestampValue : timestampValue * 1000;
+      const maxFutureClockSkewMs = 5 * 60 * 1000;
+      if (
+        !Number.isSafeInteger(timestampValue) ||
+        !Number.isFinite(timestampMs) ||
+        timestampMs > Date.now() + maxFutureClockSkewMs
+      ) {
+        console.warn("[MP webhook] Timestamp inválido ou excessivamente futuro.");
+        return NextResponse.json(
+          { error: "Timestamp inválido." },
+          { status: 401 }
+        );
       }
     }
-    const ts = parts.ts;
-    const receivedHash = parts.v1;
-    if (!ts || !receivedHash || !/^\d+$/.test(ts)) {
-      console.warn("[MP webhook] Assinatura sem timestamp/hash válido.");
-      return NextResponse.json(
-        { error: "Assinatura inválida." },
-        { status: 401 }
-      );
+
+    // Usar os valores originais recebidos: o SDK oficial monta o manifesto
+    // e valida a assinatura sem normalizar data.id.
+    try {
+      WebhookSignatureValidator.validate({
+        xSignature,
+        xRequestId: requestId,
+        dataId,
+        secret,
+      });
+    } catch (error) {
+      if (error instanceof InvalidWebhookSignatureError) {
+        console.error("[MP webhook] Assinatura não autorizada:", {
+          reason: error.reason,
+        });
+        return NextResponse.json(
+          { error: "Assinatura não autorizada." },
+          { status: 401 }
+        );
+      }
+      throw error;
     }
 
-    // O Mercado Pago envia ts em milissegundos para notificações Orders.
-    // Aceitamos também o formato Unix em segundos para compatibilidade
-    // com outros formatos oficiais de notificação da plataforma.
-    const timestampValue = Number(ts);
-    const timestampMs =
-      ts.length >= 13 ? timestampValue : timestampValue * 1000;
-    const maxFutureClockSkewMs = 5 * 60 * 1000;
-    if (
-      !Number.isSafeInteger(timestampValue) ||
-      !Number.isFinite(timestampMs) ||
-      timestampMs > Date.now() + maxFutureClockSkewMs
-    ) {
-      console.warn("[MP webhook] Timestamp inválido ou excessivamente futuro.");
-      return NextResponse.json(
-        { error: "Timestamp inválido." },
-        { status: 401 }
-      );
-    }
-
-    // Não rejeita assinaturas antigas válidas: o Mercado Pago pode reenviar
-    // notificações após 15 minutos ou mais. Replays não repetem efeitos porque
-    // o pedido só muda se ainda estiver aguardando, e o cancelamento é atômico.
-
-    // O Mercado Pago exige data.id em letras minúsculas
-    // para identificadores alfanuméricos.
-    const normalizedDataId = dataId.toLowerCase();
-    const normalizedHash = createMercadoPagoWebhookSignature(
-      secret,
-      dataId,
-      requestId,
-      ts
-    );
-    const signatureMatches = compareSignatures(
-      normalizedHash,
-      receivedHash
-    );
-    console.info("[MP webhook] Resultado da validação:", {
+    console.info("[MP webhook] Assinatura validada pelo SDK oficial.", {
       hasDataId: true,
       dataIdLength: dataId.length,
-      dataIdWasNormalized: dataId !== normalizedDataId,
       hasRequestId: true,
       requestIdLength: requestId.length,
-      hasTimestamp: true,
-      timestampNotTooFarInFuture: true,
-      signatureMatches,
+      hasTimestamp: Boolean(ts),
     });
-    if (!signatureMatches) {
-      console.error("[MP webhook] Assinatura não autorizada.");
-      return NextResponse.json(
-        { error: "Assinatura não autorizada." },
-        { status: 401 }
-      );
-    }
+
     const mpResponse = await fetch(
       `https://api.mercadopago.com/v1/orders/${encodeURIComponent(dataId)}`,
       {
