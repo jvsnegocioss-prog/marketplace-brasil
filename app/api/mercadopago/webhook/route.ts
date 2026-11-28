@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       .map((part) => part.trim())
       .find((part) => part.startsWith("ts="));
     const ts = timestampPart?.slice(3);
-    if (ts && /^\\d+$/.test(ts)) {
+    if (ts && /^\d+$/.test(ts)) {
       // Orders envia timestamp em milissegundos; preservar a proteção contra
       // timestamps excessivamente futuros sem alterar os valores assinados.
       const timestampValue = Number(ts);
