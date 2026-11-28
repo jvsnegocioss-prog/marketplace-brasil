@@ -1,0 +1,187 @@
+/* NovaShopp — primeira etapa do novo layout de vitrine (referência CellTechMobile) */
+:root {
+  --shop-navy: #0b1428;
+  --shop-navy-2: #101d38;
+  --shop-blue: #2458df;
+  --shop-blue-light: #63a0ff;
+  --shop-white: #ffffff;
+  --shop-text: #111827;
+  --shop-muted: #7b8494;
+  --shop-border: #e8ebf1;
+}
+
+/* Cabeçalho: azul-marinho, busca branca e ações alinhadas */
+.header {
+  gap: clamp(14px, 2.2vw, 34px) !important;
+  padding: 18px clamp(18px, 3.6vw, 56px) !important;
+  background: var(--shop-navy) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 5px 22px rgba(5, 13, 29, .18) !important;
+}
+.header .logo, .header .icon-btn, .header .cart-button,
+.header .customer-account-link { color: #fff !important; }
+.header .logo-icon {
+  color: #fff !important;
+  background: linear-gradient(145deg, #3975ff, #1748c8) !important;
+  box-shadow: 0 5px 16px rgba(36, 88, 223, .32) !important;
+}
+.header .logo-dot, .header .brand-name small { color: #75aaff !important; }
+.header .search-box {
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.header .search-box input {
+  min-height: 46px;
+  color: #182235;
+  background: #fff !important;
+}
+.header .search-box button {
+  min-width: 48px;
+  background: var(--shop-blue) !important;
+  color: #fff !important;
+}
+.header .search-box button:hover { background: #1748c8 !important; }
+.header .header-actions { gap: clamp(12px, 2vw, 28px) !important; }
+.header .customer-account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.header .favorite-btn, .header .cart-button { color: #fff !important; }
+.header .cart-count, .header .favorite-count {
+  background: var(--shop-blue) !important;
+  color: #fff !important;
+}
+
+/* Menu horizontal de categorias */
+.navigation {
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 0 clamp(18px, 3.6vw, 56px) !important;
+  min-height: 54px;
+  background: #1b263b !important;
+  border: 0 !important;
+}
+.navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 15px;
+  color: #e9edf5 !important;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
+}
+.navigation button:hover, .navigation .nav-active {
+  color: #fff !important;
+  background: var(--shop-blue) !important;
+}
+.navigation .navigation-category-icon { display: inline-flex; }
+
+/* Banner principal — faixa ampla, sem cartão flutuante */
+.hero-campaign-carousel {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.hero-campaign-slide {
+  min-height: clamp(380px, 35vw, 500px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+  gap: clamp(24px, 4vw, 70px) !important;
+  padding: clamp(36px, 5vw, 72px) clamp(28px, 5vw, 78px) 78px !important;
+  background: linear-gradient(110deg, #0b1428 0%, #101d38 58%, #173b82 100%) !important;
+}
+.hero-campaign-slide h1 { color: #fff !important; }
+.hero-campaign-slide h2 { color: var(--shop-blue-light) !important; }
+.hero-campaign-slide p { color: #e4eaf5 !important; }
+.hero-campaign-slide > div:first-child > span {
+  background: rgba(80, 139, 255, .16) !important;
+  color: #8db8ff !important;
+}
+.hero-campaign-slide > div:first-child > span > span { background: #5b94ff !important; }
+.hero-campaign-button {
+  background: var(--shop-blue) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.hero-campaign-button:hover { background: #1748c8 !important; }
+.hero-campaign-media {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.campaign-carousel-indicator[aria-current="true"] { background: #5b94ff !important; }
+
+/* Banner estático de reserva, caso não haja campanha ativa */
+.hero {
+  width: 100%;
+  margin: 0 !important;
+  min-height: 430px;
+  border-radius: 0 !important;
+  background: linear-gradient(110deg, #0b1428 0%, #101d38 58%, #173b82 100%) !important;
+}
+.hero h1 em { color: var(--shop-blue-light) !important; }
+.hero-label, .eyebrow { color: var(--shop-blue-light) !important; }
+.hero-button {
+  background: var(--shop-blue) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+
+/* Tablet e celular */
+@media (max-width: 900px) {
+  .header { padding: 14px 18px !important; }
+  .navigation { justify-content: flex-start !important; overflow-x: auto; }
+  .navigation button { flex: 0 0 auto; }
+  .hero-campaign-slide {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0;
+    padding: 34px 26px 76px !important;
+  }
+  .hero-campaign-media { min-height: 220px !important; }
+}
+@media (max-width: 600px) {
+  .header {
+    background: var(--shop-navy) !important;
+    padding: 13px 14px !important;
+    gap: 10px !important;
+  }
+  .header .mobile-menu { color: #fff !important; }
+  .header .logo { font-size: 18px; }
+  .header .logo-icon { width: 34px; height: 34px; }
+  .header .header-actions { gap: 13px !important; }
+  .header .customer-account-link { font-size: 0; }
+  .header .customer-account-link-avatar,
+  .header .customer-account-link-placeholder { font-size: 18px; }
+  .header .search-box { order: 5; flex-basis: 100%; }
+  .navigation.nav-open {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+    padding: 8px 14px !important;
+  }
+  .navigation.nav-open button { justify-content: flex-start; min-height: 42px; }
+  .hero-campaign-slide {
+    gap: 18px !important;
+    padding: 30px 22px 72px !important;
+  }
+  .hero-campaign-slide h1 { font-size: clamp(30px, 9vw, 42px) !important; }
+  .hero-campaign-media { min-height: 180px !important; }
+  .hero-campaign-media img, .hero-campaign-media video {
+    min-height: 180px !important;
+    max-height: 250px !important;
+  }
+}
